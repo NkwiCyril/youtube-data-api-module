@@ -21,6 +21,12 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'youtube_channel_id',
+        'wallet_id',
+        'google_token',
+        'google_refresh_token',
+        'google_token_expires_at',
     ];
 
     /**
@@ -45,4 +51,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function wallet()
+    {
+        return $this->hasOne(Wallet::class);
+    }
+
+    public function campaigns()
+    {
+        return $this->hasMany(Campaign::class, 'creator_id');
+    }
+
+    public function engagements()
+    {
+        return $this->hasMany(Engagement::class);
+    }
+
 }

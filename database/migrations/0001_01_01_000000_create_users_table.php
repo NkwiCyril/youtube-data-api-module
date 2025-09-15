@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('role')->default('user'); // user or admin
+            $table->string('youtube_channel_id')->nullable();
+            $table->unsignedBigInteger('wallet_id')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
